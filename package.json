@@ -1,15 +1,15 @@
 {
-  "name": "@yggy-tech/brand-lava",
-  "version": "0.1.13",
-  "description": "A configurable React and WebGL lava field for Drasil brand surfaces.",
+  "name": "@yggy-tech/brand-motion",
+  "version": "0.2.0",
+  "description": "Axonometric brand motion for yggy surfaces: a growing tree graph and a path spinner, as React and SVG.",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yggy-tech/brand-lava.git"
+    "url": "git+https://github.com/yggy-tech/brand-motion.git"
   },
-  "homepage": "https://github.com/yggy-tech/brand-lava#readme",
+  "homepage": "https://github.com/yggy-tech/brand-motion#readme",
   "bugs": {
-    "url": "https://github.com/yggy-tech/brand-lava/issues"
+    "url": "https://github.com/yggy-tech/brand-motion/issues"
   },
   "main": "./dist/index.js",
   "module": "./dist/index.js",
