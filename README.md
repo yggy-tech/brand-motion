@@ -1,79 +1,75 @@
-# @yggy-tech/brand-lava
+# @yggy-tech/brand-motion
 
-A configurable React and WebGL lava field for Drasil brand surfaces.
+Axonometric brand motion for yggy surfaces, as React and SVG. No WebGL and no canvas: the motion is CSS, so it costs nothing while idle and stops for people who prefer reduced motion.
+
+This package replaces `@yggy-tech/brand-lava`.
 
 ## Install
 
-Install the package:
-
 ```sh
-bun add @yggy-tech/brand-lava
+bun add @yggy-tech/brand-motion
 ```
 
 ## Use
 
 ```tsx
-import { BrandLavaField } from "@yggy-tech/brand-lava";
-import "@yggy-tech/brand-lava/styles.css";
+import { BrandPathSpinner, BrandTreeField } from "@yggy-tech/brand-motion";
+import "@yggy-tech/brand-motion/styles.css";
 
-export function Hero() {
+export function LoginPanel() {
   return (
-    <BrandLavaField
-      resolutionScale={0.5}
-      maxFps={30}
-      colors={{
-        lava1: "#316251",
-        lava2: "#454c79",
-        lava3: "#743179",
-        cursorLight: "#454c79",
-      }}
-    />
+    <div style={{ position: "relative", height: "100vh" }}>
+      <BrandTreeField />
+    </div>
   );
+}
+
+export function Saving() {
+  return <BrandPathSpinner size={20} label="Saving" />;
 }
 ```
 
-The package exports `BrandLavaField`, `DEFAULT_MAX_FPS` (45), and its public prop and scene types.
+### `BrandTreeField`
 
-`resolutionScale` multiplies the canvas pixel ratio from `0.25` to `1`;
-use `0.5` for large background surfaces. Reduced resolutions get a small
-CSS blur automatically; set `blur` in CSS pixels to override it.
+A graph that grows as a tree: edges draw upward from the root, a node lands at each end, the crown links up, and pulses run from the root to the leaves. Then the loop starts again. It fills its parent and is decorative, so it is hidden from assistive technology.
 
-`maxFps` caps drawn frames per second (default `DEFAULT_MAX_FPS`, 45).
-Pass `maxFps={0}` to run uncapped at the display refresh rate. Apps such as
-Bifroest can override per surface without changing package defaults.
+| Prop | Default | |
+|---|---|---|
+| `seed` | `11` | Crown layout. The same seed always gives the same tree. |
+| `speed` | `1` | Pace of the loop. `0` shows the grown tree without motion. |
+| `className`, `style` | | Passed to the `<svg>`. |
 
-`seed` drives a deterministic blob layout (phases, size variation, start
-offsets, satellite wiring). Omit it for the classic fixed layout; pass a new
-value each mount (e.g. `Date.now()`) for variety that is still reproducible
-when the same seed is reused.
+### `BrandPathSpinner`
 
-`fill`, `outline`, and `background` control how blobs are painted:
+A loading mark: a pulse that runs around one axonometric tile.
 
-```tsx
-<BrandLavaField fill={false} outline={{ width: 2, color: "#68a491" }} background="transparent" />
+| Prop | Default | |
+|---|---|---|
+| `size` | `24` | Width and height. A number is CSS pixels. |
+| `label` | `"Loading"` | Accessible name. Pass `""` when a visible label sits next to it. |
+| `className`, `style` | | Passed to the `<svg>`. |
+
+## Colours
+
+Both components read the host theme tokens (`--foreground`, `--card`, `--muted`, `--muted-foreground`, `--background`, `--border`, `--secondary`) and work in light and dark themes. To change a colour, set the matching variable on the component or an ancestor:
+
+```css
+.login-panel {
+  --brand-motion-accent: #f87103;
+}
 ```
 
-- `fill={false}` draws hollow blobs. The outline turns on by default so
-  blobs stay visible; pass `outline={{ enabled: false }}` to hide both.
-- `outline` draws a border around the merged blob silhouette. `width` is
-  in CSS pixels (`0.5` to `24`, default `2`). `color` defaults to
-  `colors.highlight`, then `--brand-lava-highlight`.
-- `background="transparent"` draws only the blobs, so the page behind the
-  field shows through. The default `"theme"` paints `--card` and
-  `--background`.
+Variables: `--brand-motion-ink`, `--brand-motion-surface`, `--brand-motion-shade`, `--brand-motion-ground`, `--brand-motion-line`, `--brand-motion-track`, `--brand-motion-accent`.
 
-`glow` and `vignette` (both `0` to `1`, default `1`) scale the atmosphere:
-`glow` is the tint the second lava color casts on the centre of the
-background, `vignette` the edge darkening over the whole field. Set both
-to `0` for a flat, even surface such as a banner or a static frame:
+## Moving from brand-lava
 
-```tsx
-<BrandLavaField glow={0} vignette={0} />
-```
-
-Default blob colors follow the current brand scheme (teal, indigo, purple).
-Pass `colors` to override them per instance; omitted keys keep the CSS
-defaults (`--brand-lava-1` … `--brand-lava-3`).
+| Before | Now |
+|---|---|
+| `<BrandLavaField />` | `<BrandTreeField />` |
+| `speed={0}` | `speed={0}` |
+| `seed` | `seed` |
+| `colors`, `outline`, `fill`, `background`, `resolutionScale`, `maxFps` and the other WebGL props | removed; use the `--brand-motion-*` variables |
+| `--brand-lava-*` variables | removed |
 
 ## Development
 
